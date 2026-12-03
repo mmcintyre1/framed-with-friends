@@ -4,6 +4,7 @@ import { useUser } from "../context/UserContext"
 import { supabase } from "../lib/supabase"
 import { hashPin } from "../lib/hash"
 import Avatar, { PRESET_AVATARS } from "./Avatar"
+import ReminderSettings from "./ReminderSettings"
 
 const NAV = [
   { to: "/", label: "Today" },
@@ -117,10 +118,10 @@ function ProfileModal({ onClose }) {
         </div>
 
         <div className="flex gap-2">
-          {["avatar", "name", "pin"].map(t => (
+          {["avatar", "name", "pin", "remind"].map(t => (
             <button key={t} onClick={() => setTab(t)}
               className={`flex-1 py-2 rounded-lg text-sm font-medium transition-colors ${tab === t ? "bg-emerald-500 text-black" : "bg-zinc-800 text-zinc-400 hover:text-zinc-200"}`}>
-              {t === "avatar" ? "Avatar" : t === "name" ? "Name" : "PIN"}
+              {{ avatar: "Avatar", name: "Name", pin: "PIN", remind: "Remind" }[t]}
             </button>
           ))}
         </div>
@@ -203,6 +204,8 @@ function ProfileModal({ onClose }) {
             </button>
           </form>
         )}
+
+        {tab === "remind" && <ReminderSettings />}
 
         <div className="flex gap-2 pt-1 border-t border-zinc-800">
           <button onClick={handleForgetDevice}
